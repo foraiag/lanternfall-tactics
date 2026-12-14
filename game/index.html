@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b27">
+  <meta name="description" content="LANTERNFALL — a turn-based tactics campaign. Five lantern keepers, one initiative order, three battles, and the Cinder Regent.">
+  <title>Lanternfall — The Last Light</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Lanternfall tactics game">
+    <canvas id="board" width="1280" height="800"
+      aria-label="Tactical battlefield"></canvas>
+
+    <!-- Battle HUD: masthead, initiative order, sidebar panels, legend. -->
+    <section id="battle-ui">
+      <header id="masthead">
+        <div class="wordmark">LANTERN<span>FALL</span>
+          <small>THE LAST LIGHT</small></div>
+        <div id="objective"></div>
+        <div class="header-tools">
+          <button data-action="mute" id="mute-button"
+            title="Toggle audio [M]">SOUND</button>
+          <button data-action="help" title="Help and pause [H]">?</button>
+        </div>
+      </header>
+      <nav id="turn-order" aria-label="Initiative order"></nav>
+      <aside id="sidebar">
+        <section id="unit-card" class="panel"></section>
+        <section id="forecast" class="panel"></section>
+        <section id="commands" class="panel"></section>
+        <section id="combat-log" class="panel"
+          aria-label="Combat log"></section>
+      </aside>
+      <footer id="legend"></footer>
+    </section>
+
+    <!-- Title / campaign map / result screens render into #screen. -->
+    <section id="screen" class="screen hidden"></section>
+    <section id="help-overlay" class="hidden" role="dialog"
+      aria-modal="true" aria-label="Help and pause"></section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
